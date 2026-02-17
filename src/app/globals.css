@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  /* Design System Tokens */
+  --color-brand-primary: #6366f1;
+  --color-brand-secondary: #f59e0b;
+  --color-brand-success: #22c55e;
+  --color-brand-danger: #ef4444;
+
+  --radius-quiz: 12px;
+  --shadow-brand: 0 4px 14px 0 rgba(0, 0, 0, 0.39);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+/* Dark mode configuration */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #020617;
+    --foreground: #f8fafc;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, sans-serif;
+}

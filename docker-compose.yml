@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: brainbolt-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+    depends_on:
+      - redis
+    networks:
+      - quiz-network
+
+  redis:
+    image: redis:alpine
+    container_name: brainbolt-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - quiz-network
+    # Persist data even if container stops
+    volumes:
+      - redis-data:/data
+
+networks:
+  quiz-network:
+    driver: bridge
+
+volumes:
+  redis-data:
